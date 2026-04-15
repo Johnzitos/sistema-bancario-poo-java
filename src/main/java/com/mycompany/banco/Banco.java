@@ -24,7 +24,7 @@ public class Banco {
             System.out.println("8 - Aplicar Rendimento (Poupança)");
             System.out.println("0 - Sair");
             System.out.print("Opção: ");
-            opcao = leitor.nextInt();//não le depois do espaço
+            opcao = leitor.nextInt();
 
             if (opcao == 1) {
                 leitor.nextLine();
@@ -57,26 +57,22 @@ public class Banco {
                 String docBusca = leitor.nextLine();
                 Cliente titularEncontrado = null;
 
-                for (Cliente p : clientes) {
-
-                    if (p.getClass() == PessoaFisica.class) {
-
-                        PessoaFisica pf = (PessoaFisica) p;
-
+                for (Cliente c : clientes) {
+                    if (c.getClass() == PessoaFisica.class) {
+                        PessoaFisica pf = (PessoaFisica) c;
                         if (pf.getCpf().equals(docBusca)) {
-                            titularEncontrado = p;
+                            titularEncontrado = c;
                             break;
                         }
-                    } else if (p.getClass() == PessoaJuridica.class) {
-                        PessoaJuridica pj = (PessoaJuridica) p;
-
+                    } else if (c.getClass() == PessoaJuridica.class) {
+                        PessoaJuridica pj = (PessoaJuridica) c;
                         if (pj.getCnpj().equals(docBusca)) {
-                            titularEncontrado = p;
+                            titularEncontrado = c;
                             break;
                         }
                     }
-
                 }
+
                 if (titularEncontrado != null) {
                     System.out.print("Número: ");
                     String num = leitor.nextLine();
@@ -92,17 +88,14 @@ public class Banco {
                     if (tipoConta == 1) {
                         contas.add(new ContaCorrente(titularEncontrado, num, ag, bc));
                         System.out.println("Conta Corrente criada!");
-
                     } else if (tipoConta == 2) {
                         contas.add(new ContaPoupança(titularEncontrado, num, ag, bc));
                         System.out.println("Conta Poupança criada!");
-
                     } else if (tipoConta == 3) {
                         System.out.print("Qual o limite do cheque especial? ");
                         double cheque = leitor.nextDouble();
                         contas.add(new ContaEspecial(titularEncontrado, num, ag, bc, cheque));
                         System.out.println("Conta Especial criada!");
-
                     } else if (tipoConta == 4) {
                         System.out.print("Qual o limite do cheque especial? ");
                         double cheque = leitor.nextDouble();
@@ -111,13 +104,11 @@ public class Banco {
                     } else {
                         System.out.println("Tipo de conta inválido.");
                     }
-
                 } else {
                     System.out.println("Titular não encontrado!");
                 }
             } else if (opcao == 3) {
                 leitor.nextLine();
-
                 System.out.println("Digite o numero da sua conta:");
                 String numeroBusca = leitor.nextLine();
                 Conta numeroEncontrado = null;
@@ -135,7 +126,7 @@ public class Banco {
                     if (numeroEncontrado.sacar(valor)) {
                         System.out.println("Sucesso!");
                     } else {
-                        System.out.println("Titular não encontrado!");
+                        System.out.println("Erro ao realizar o saque!");
                     }
                 } else {
                     System.out.println("Conta não encontrada!");
@@ -158,9 +149,6 @@ public class Banco {
                     double valor = leitor.nextDouble();
                     if (numeroEncontrado.depositar(valor)) {
                         System.out.println("Sucesso!");
-
-                    } else {
-                        System.out.println("Titular não encontrado!");
                     }
                 } else {
                     System.out.println("Conta não encontrada!");
@@ -195,16 +183,16 @@ public class Banco {
                             if (cOrigem.transferirDinheiro(valor, cDestino)) {
                                 System.out.println("Sucesso!");
                             } else {
-                                System.out.println("Transferencia não realizada, saldo insuficiente!");
+                                System.out.println("Transferencia não realizada!");
                             }
                         } else {
-                            System.out.println("Transferencia não realizada, o número das contas são iguais!");
+                            System.out.println("O número das contas são iguais!");
                         }
                     } else {
-                        System.out.println("Transferencia não realizada, conta de Destino não encontrada!");
+                        System.out.println("Conta de Destino não encontrada!");
                     }
                 } else {
-                    System.out.println("Transferencia não realizada, conta de Origem não encontrada!");
+                    System.out.println("Conta de Origem não encontrada!");
                 }
             } else if (opcao == 6) {
                 leitor.nextLine();
@@ -219,7 +207,7 @@ public class Banco {
                     }
                 }
                 if (numeroEncontrado != null) {
-                    System.out.println("Saldo:" + numeroEncontrado.getSaldo());
+                    System.out.println("Saldo: " + numeroEncontrado.getSaldo());
                 }
             } else if (opcao == 7) {
                 leitor.nextLine();
@@ -238,7 +226,6 @@ public class Banco {
                 }
             } else if (opcao == 8) {
                 leitor.nextLine();
-
                 System.out.println("Digite o numero da sua conta:");
                 String numeroBusca = leitor.nextLine();
                 Conta numeroEncontrado = null;
@@ -252,17 +239,14 @@ public class Banco {
 
                 if (numeroEncontrado != null) {
                     if (numeroEncontrado.getClass() == ContaPoupança.class) {
-
                         ContaPoupança cp = (ContaPoupança) numeroEncontrado;
                         cp.aplicarRendimento();
-
                     } else {
                         System.out.println("Operação Negada!");
                     }
                 } else {
                     System.out.println("Conta não encontrada!");
                 }
-
             }
         }
     }
