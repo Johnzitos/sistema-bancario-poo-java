@@ -85,24 +85,34 @@ public class Banco {
                     int tipoConta = leitor.nextInt();
                     leitor.nextLine();
 
-                    if (tipoConta == 1) {
-                        contas.add(new ContaCorrente(titularEncontrado, num, ag, bc));
-                        System.out.println("Conta Corrente criada!");
-                    } else if (tipoConta == 2) {
-                        contas.add(new ContaPoupança(titularEncontrado, num, ag, bc));
-                        System.out.println("Conta Poupança criada!");
-                    } else if (tipoConta == 3) {
-                        System.out.print("Qual o limite do cheque especial? ");
-                        double cheque = leitor.nextDouble();
-                        contas.add(new ContaEspecial(titularEncontrado, num, ag, bc, cheque));
-                        System.out.println("Conta Especial criada!");
+                    if (tipoConta >= 1 && tipoConta <= 3) {
+                        if (titularEncontrado.getClass() == PessoaFisica.class) {
+                            if (tipoConta == 1) {
+                                contas.add(new ContaCorrente(titularEncontrado, num, ag, bc));
+                                System.out.println("Conta Corrente criada!");
+                            } else if (tipoConta == 2) {
+                                contas.add(new ContaPoupança(titularEncontrado, num, ag, bc));
+                                System.out.println("Conta Poupança criada!");
+                            } else if (tipoConta == 3) {
+                                System.out.print("Qual o limite do cheque especial? ");
+                                double cheque = leitor.nextDouble();
+                                contas.add(new ContaEspecial(titularEncontrado, num, ag, bc, cheque));
+                                System.out.println("Conta Especial criada!");
+                            }
+                        } else {
+                            System.out.println("Erro: Estas contas sao destinadas apenas a Pessoas Fisicas.");
+                        }
                     } else if (tipoConta == 4) {
-                        System.out.print("Qual o limite do cheque especial? ");
-                        double cheque = leitor.nextDouble();
-                        contas.add(new ContaEmpresarial(titularEncontrado, num, ag, bc, cheque));
-                        System.out.println("Conta Empresarial criada!");
+                        if (titularEncontrado.getClass() == PessoaJuridica.class) {
+                            System.out.print("Qual o limite do cheque especial? ");
+                            double cheque = leitor.nextDouble();
+                            contas.add(new ContaEmpresarial(titularEncontrado, num, ag, bc, cheque));
+                            System.out.println("Conta Empresarial criada!");
+                        } else {
+                            System.out.println("Erro: Conta Empresarial e exclusiva para Pessoas Juridicas.");
+                        }
                     } else {
-                        System.out.println("Tipo de conta inválido.");
+                        System.out.println("Tipo de conta invalido.");
                     }
                 } else {
                     System.out.println("Titular não encontrado!");
